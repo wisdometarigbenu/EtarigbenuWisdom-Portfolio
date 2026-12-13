@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf8">
+  <meta name="description" content="Compress, resize and convert images entirely in your browser. No account, no uploads.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>PixelSlim — Private image compressor &amp; resizer</title>
+  <script type="module" crossorigin src="./assets/index-CQCZdRNm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B94e9g_u.css">
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to image tools</a>
+  <header class="site-header">
+    <div class="frame header-inner flex items-center justify-between gap-4">
+      <a class="brand inline-flex items-center gap-2.5" href="./index.html" aria-label="PixelSlim home">
+        <img width="34" height="34" src="./mark.svg" alt="">
+        <span>PixelSlim</span>
+      </a>
+      <div class="header-actions flex items-center gap-3">
+        <div class="privacy inline-flex items-center gap-2" title="Your images never leave your device">
+          <span data-icon="shield"></span><span>100% Local &amp; Private <span class="privacy-detail">— Your images never leave your device</span></span>
+        </div>
+        <button id="theme" class="button icon-button" type="button" aria-label="Use dark theme" title="Use dark theme"><span data-icon="moon"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="frame" id="workspace">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-label"><span data-icon="sliders"></span> BROWSER IMAGE TOOLKIT</div>
+      <h1 id="headline">Make images <em>lighter.</em></h1>
+      <p>Compress, resize, and convert images right in your browser. Get the right file size and dimensions in a few clicks.</p>
+    </section>
+
+    <section class="intake" aria-label="Add images">
+      <div id="dropzone" class="dropzone flex flex-col items-center justify-center text-center">
+        <div class="upload-icon"><span data-icon="upload"></span></div>
+        <h2>Drop your images here</h2>
+        <p>JPG, PNG, WebP or BMP · Up to 20 images</p>
+        <button id="browse" class="button primary" type="button"><span data-icon="folder"></span> Browse files</button>
+        <input id="files" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp" multiple hidden>
+        <div class="paste-hint">Or paste an image <kbd id="paste-key">Ctrl + V</kbd></div>
+      </div>
+      <div class="sample">
+        <img src="./sample-preview.webp" alt="Turquoise water and mountains at Moraine Lake" width="780" height="518" fetchpriority="low">
+        <div class="sample-overlay"></div>
+        <div class="sample-content">
+          <h2>Give it a try</h2>
+          <button id="sample" class="button sample-button" type="button"><span data-icon="image"></span> Try with sample image</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="panel settings-panel" aria-labelledby="settings-heading">
+        <div class="panel-head">
+          <span class="panel-icon" data-icon="sliders"></span>
+          <div><h2 id="settings-heading">Output settings</h2><p id="settings-description">Set how your images are exported.</p></div>
+        </div>
+        <div class="settings-body">
+          <fieldset>
+            <legend>Output format</legend>
+            <div id="formats" class="format-grid">
+              <label><input name="format" type="radio" value="image/webp" checked><span>WebP</span></label>
+              <label><input name="format" type="radio" value="image/jpeg"><span>JPEG</span></label>
+              <label><input name="format" type="radio" value="image/png"><span>PNG</span></label>
+              <label><input name="format" type="radio" value="keep"><span>Keep Original</span></label>
+            </div>
+          </fieldset>
+          <div class="field-group">
+            <div class="flex items-center justify-between gap-2"><label for="quality">Quality</label><output id="quality-value" for="quality">80%</output></div>
+            <input id="quality" type="range" min="1" max="100" value="80" aria-describedby="quality-hint">
+            <div class="range-labels flex justify-between" aria-hidden="true"><span>Smaller file</span><span>Higher quality</span></div>
+            <p class="control-hint" id="quality-hint" hidden>Quality applies to WebP and JPEG.</p>
+          </div>
+          <div class="field-group target-group">
+            <label class="toggle-line"><span>Target file size <small>Optional</small></span><input id="target-toggle" type="checkbox" role="switch" aria-controls="target-controls"><span class="switch" aria-hidden="true"></span></label>
+            <div id="target-controls" hidden>
+              <div class="target-input">
+                <label for="target-value">Maximum size (KB)</label>
+                <input id="target-value" type="number" min="1" max="100000" step="1" value="200" inputmode="numeric" aria-describedby="target-hint">
+              </div>
+              <div class="target-presets flex flex-wrap gap-2">
+                <button class="button chip" data-kb="200" type="button">Under 200 KB</button>
+                <button class="button chip" data-kb="500" type="button">Under 500 KB</button>
+              </div>
+              <p class="control-hint" id="target-hint">Finds a quality at or below your cap without changing dimensions.</p>
+            </div>
+          </div>
+          <fieldset class="field-group dimensions-fields">
+            <legend>Resize dimensions</legend>
+            <label class="select-wrap"><span class="sr-only">Size preset</span>
+              <select id="preset" aria-describedby="resize-hint">
+                <option value="original">Original Size</option>
+                <option value="passport">Passport / ID Photo (600 × 600)</option>
+                <option value="web">Web / Blog Optimized (1200 px wide)</option>
+                <option value="story">Social Story (1080 × 1920)</option>
+                <option value="half">50% Scale</option>
+                <option value="custom">Custom dimensions</option>
+              </select><span data-icon="chevron-down"></span>
+            </label>
+            <div class="dimensions-grid">
+              <label>Width (px)<input id="width" type="number" min="1" max="8192" step="1" inputmode="numeric" placeholder="Auto" aria-describedby="resize-hint"></label>
+              <label>Height (px)<input id="height" type="number" min="1" max="8192" step="1" inputmode="numeric" placeholder="Auto" aria-describedby="resize-hint"></label>
+            </div>
+            <label class="lock-label"><input id="lock" type="checkbox" checked> Lock aspect ratio for custom sizes</label>
+            <p class="control-hint" id="resize-hint" hidden></p>
+          </fieldset>
+          <div class="metadata"><span data-icon="shield"></span><p>Re-encoding removes original EXIF metadata, including GPS and camera details.</p></div>
+          <button id="apply" class="button secondary apply" type="button" disabled><span data-icon="layers"></span> Apply settings to all</button>
+        </div>
+      </section>
+
+      <div class="right-column">
+        <section class="panel inspector" aria-labelledby="compare-heading">
+          <div class="panel-head">
+            <span class="panel-icon" data-icon="compare"></span>
+            <div><h2 id="compare-heading">Before &amp; after</h2><p id="compare-name">Compare your original and processed image.</p></div>
+            <span id="saving" class="saving" hidden></span>
+          </div>
+          <div class="preview-body">
+            <div id="compare-empty" class="compare-empty">
+              <div class="preview-icon" data-icon="image"></div>
+              <strong>Your preview goes here</strong>
+              <p>Add an image to compare it before you download.</p>
+            </div>
+            <div id="compare" class="compare-surface" hidden>
+              <img id="before-image" class="comparison-image" alt="">
+              <div id="after-layer" class="after-layer" hidden><img id="after-image" class="comparison-image" alt=""></div>
+              <span class="split-tag original">Original</span><span id="after-tag" class="split-tag processed" hidden>Processed</span>
+              <div id="handle" class="split-handle" hidden><span data-icon="arrows"></span></div>
+              <input id="split" type="range" min="0" max="100" value="50" aria-label="Before and after divider" aria-valuetext="50% original" hidden>
+            </div>
+            <div id="compare-stats" class="compare-stats" hidden>
+              <div><span>Original</span><strong id="original-stat">—</strong></div>
+              <div><span>Processed</span><strong id="result-stat">—</strong></div>
+            </div>
+            <p id="result-note" class="result-note" role="status" hidden></p>
+            <div id="export-actions" class="export-actions flex flex-wrap gap-2" hidden>
+              <button id="download" type="button" class="button primary"><span data-icon="download"></span> Download image</button>
+              <button id="share" type="button" class="button secondary"><span data-icon="share"></span> Share</button>
+              <button id="copy" type="button" class="button secondary"><span data-icon="copy"></span> Copy image</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel queue" aria-labelledby="queue-heading">
+          <div class="panel-head">
+            <span class="panel-icon" data-icon="layers"></span>
+            <div><h2 id="queue-heading">Image queue <span id="count">0 / 20</span></h2><p id="queue-description">Add images to start processing.</p></div>
+            <button id="clear" class="button quiet" type="button" hidden><span data-icon="trash"></span> Clear queue</button>
+          </div>
+          <ul id="rows" class="rows" aria-label="Queued images"></ul>
+          <div id="queue-footer" class="queue-footer" hidden>
+            <button id="zip" type="button" class="button primary" disabled><span data-icon="download"></span><span id="zip-label">Download all as ZIP</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="frame site-footer flex flex-wrap items-center justify-between gap-3">
+    <span class="inline-flex items-center gap-2"><img width="23" height="23" src="./mark.svg" alt=""> PixelSlim</span>
+    <span>No account required · Images are processed on your device.</span>
+  </footer>
+  <dialog id="confirm" aria-labelledby="confirm-heading">
+    <form method="dialog">
+      <h2 id="confirm-heading">Clear the image queue?</h2>
+      <p>All images and processed results will be removed from this session.</p>
+      <div class="flex flex-wrap justify-end gap-2">
+        <button class="button secondary" value="cancel" autofocus>Cancel</button>
+        <button class="button danger" value="clear">Clear queue</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toasts" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+  <noscript><p class="frame">Enable JavaScript to process images in your browser.</p></noscript>
+</body>
+</html>
